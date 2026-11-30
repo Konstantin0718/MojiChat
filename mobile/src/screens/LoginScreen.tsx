@@ -13,6 +13,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
+import { GoogleSignInCancelled, googleSignInMessage } from '../services/googleAuth';
 
 const PHONE_AUTH_ENABLED = process.env.EXPO_PUBLIC_PHONE_AUTH_ENABLED === 'true';
 
@@ -21,7 +22,7 @@ interface Props {
 }
 
 export const LoginScreen: React.FC<Props> = ({ navigation }) => {
-  const { login } = useAuth();
+  const { login, loginWithGoogle } = useAuth();
   const { colors } = useTheme();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -39,6 +40,19 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
       await login(email, password);
     } catch (error: any) {
       Alert.alert('Error', error.response?.data?.detail || 'Login failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogle = async () => {
+    setLoading(true);
+    try {
+      await loginWithGoogle();
+    } catch (error) {
+      if (error instanceof GoogleSignInCancelled) return;
+      const message = googleSignInMessage(error);
+      if (message) Alert.alert('Error', message);
     } finally {
       setLoading(false);
     }
@@ -114,6 +128,21 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
             onPress={() => navigation.navigate('ForgotPassword')}
           >
             <Text style={styles.forgotText}>Forgot Password?</Text>
+          </TouchableOpacity>
+
+          <View style={styles.divider}>
+            <View style={styles.dividerLine} />
+            <Text style={styles.dividerText}>or</Text>
+            <View style={styles.dividerLine} />
+          </View>
+
+          <TouchableOpacity
+            style={styles.phoneButton}
+            onPress={handleGoogle}
+            disabled={loading}
+          >
+            <Ionicons name="logo-google" size={22} color={colors.primary} />
+            <Text style={styles.phoneButtonText}>Continue with Google</Text>
           </TouchableOpacity>
 
           {PHONE_AUTH_ENABLED && (

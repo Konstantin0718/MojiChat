@@ -9,18 +9,79 @@
       "client_info": {
         "mobilesdk_app_id": "1:1070672346366:android:1bef0bcdf16b10f7ab39af",
         "android_client_info": {
-          "package_name": "com.mojichat.app"
+          "package_name": "com.chatapp.mobile"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1070672346366-gkk82ut58gd26g851pupc2ansa946nq7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.chatapp.mobile",
+            "certificate_hash": "769d018d1b383fcb60e84e5af33fd99d9e0b0259"
+          }
+        },
+        {
+          "client_id": "1070672346366-fg1kgtlvlants610qge1fl3ljnror0q4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
-          "current_key": "FIREBASE_ANDROID_API_KEY_PLACEHOLDER"
+          "current_key": "AIzaSyDLnh5OqCxjoyObWNMOaRxgCTZkp8UM7Cs"
+        },
+        {
+          "current_key": "AIzaSyCBiRhwxxZ_Ie2ZoJhoJIG1O8ueuImYcUk"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1070672346366-fg1kgtlvlants610qge1fl3ljnror0q4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1070672346366:android:8f3d739cfb3f4e90ab39af",
+        "android_client_info": {
+          "package_name": "com.mojichat.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1070672346366-a3mums318vcei8l4t9ced3kfdpm9jau2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.mojichat.app",
+            "certificate_hash": "90e4f090059f94722bcfb48258b1b713093f0f4a"
+          }
+        },
+        {
+          "client_id": "1070672346366-fg1kgtlvlants610qge1fl3ljnror0q4.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDLnh5OqCxjoyObWNMOaRxgCTZkp8UM7Cs"
+        },
+        {
+          "current_key": "AIzaSyCBiRhwxxZ_Ie2ZoJhoJIG1O8ueuImYcUk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1070672346366-fg1kgtlvlants610qge1fl3ljnror0q4.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

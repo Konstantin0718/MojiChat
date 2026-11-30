@@ -39,6 +39,19 @@ function main() {
   const apiKey = (process.env.FIREBASE_ANDROID_API_KEY || '').trim();
   const onEas = isEasBuild();
 
+  let contents;
+  try {
+    contents = fs.readFileSync(filePath, 'utf8');
+  } catch (error) {
+    fail(`Could not read ${filePath}: ${error.code || 'read failed'}`);
+  }
+
+  const occurrences = contents.split(PLACEHOLDER).length - 1;
+  if (occurrences === 0) {
+    console.log(`${path.basename(filePath)} already contains an API key. Leaving it unchanged.`);
+    return;
+  }
+
   if (!apiKey) {
     const message =
       'FIREBASE_ANDROID_API_KEY is not set. Add it in EAS as a sensitive environment variable for preview and production. google-services.json keeps FIREBASE_ANDROID_API_KEY_PLACEHOLDER.';
@@ -53,23 +66,6 @@ function main() {
     fail(
       'FIREBASE_ANDROID_API_KEY contains characters that would break google-services.json or Android values.xml. Refusing to write it.'
     );
-  }
-
-  let contents;
-  try {
-    contents = fs.readFileSync(filePath, 'utf8');
-  } catch (error) {
-    fail(`Could not read ${filePath}: ${error.code || 'read failed'}`);
-  }
-
-  const occurrences = contents.split(PLACEHOLDER).length - 1;
-  if (occurrences === 0) {
-    const message = `Placeholder ${PLACEHOLDER} was not found in ${path.basename(filePath)}.`;
-    if (onEas) {
-      fail(message);
-    }
-    console.warn(message);
-    return;
   }
 
   const next = contents.split(PLACEHOLDER).join(apiKey);

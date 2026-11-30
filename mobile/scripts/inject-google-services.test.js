@@ -68,6 +68,17 @@ test('a set key replaces the placeholder and is not printed', () => {
   assert.match(result.stderr, /Do not commit/);
 });
 
+test('a file that already has a key is left unchanged on EAS', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gs-'));
+  const file = path.join(dir, 'google-services.json');
+  const body = JSON.stringify({ client: [{ api_key: [{ current_key: 'AIzaAlreadyThere' }] }] });
+  fs.writeFileSync(file, body);
+  const result = run(file, { EAS_BUILD: 'true' });
+  assert.strictEqual(result.status, 0, result.stderr);
+  assert.strictEqual(fs.readFileSync(file, 'utf8'), body);
+  assert.doesNotMatch(`${result.stdout}${result.stderr}`, /AIzaAlreadyThere/);
+});
+
 test('EAS rejects a key that would break values.xml', () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gs-'));
   const file = writeSample(dir);
