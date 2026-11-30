@@ -14,13 +14,14 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../contexts/AuthContext';
 import { useTheme } from '../contexts/ThemeContext';
+import { GoogleSignInCancelled, googleSignInMessage } from '../services/googleAuth';
 
 interface Props {
   navigation: any;
 }
 
 export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
-  const { register } = useAuth();
+  const { register, loginWithGoogle } = useAuth();
   const { colors } = useTheme();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -44,6 +45,19 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
       await register(email, password, name);
     } catch (error: any) {
       Alert.alert('Error', error.response?.data?.detail || 'Registration failed');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleGoogle = async () => {
+    setLoading(true);
+    try {
+      await loginWithGoogle();
+    } catch (error) {
+      if (error instanceof GoogleSignInCancelled) return;
+      const message = googleSignInMessage(error);
+      if (message) Alert.alert('Error', message);
     } finally {
       setLoading(false);
     }
@@ -120,10 +134,25 @@ export const RegisterScreen: React.FC<Props> = ({ navigation }) => {
               {loading ? (
                 <ActivityIndicator color="#fff" />
               ) : (
-                <Text style={styles.buttonText}>Create Account</Text>
-              )}
-            </TouchableOpacity>
+              <Text style={styles.buttonText}>Create Account</Text>
+            )}
+          </TouchableOpacity>
+
+          <View style={styles.divider}>
+            <View style={styles.dividerLine} />
+            <Text style={styles.dividerText}>or</Text>
+            <View style={styles.dividerLine} />
           </View>
+
+          <TouchableOpacity
+            style={styles.googleButton}
+            onPress={handleGoogle}
+            disabled={loading}
+          >
+            <Ionicons name="logo-google" size={22} color={colors.primary} />
+            <Text style={styles.googleButtonText}>Continue with Google</Text>
+          </TouchableOpacity>
+        </View>
 
           {/* Login link */}
           <View style={styles.footer}>
@@ -233,6 +262,37 @@ const createStyles = (colors: any) =>
     buttonText: {
       color: '#fff',
       fontSize: 18,
+      fontWeight: '600',
+    },
+    divider: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginVertical: 8,
+    },
+    dividerLine: {
+      flex: 1,
+      height: 1,
+      backgroundColor: colors.border,
+    },
+    dividerText: {
+      color: colors.textSecondary,
+      paddingHorizontal: 16,
+      fontSize: 14,
+    },
+    googleButton: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      height: 56,
+      backgroundColor: colors.card,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: colors.primary,
+      gap: 8,
+    },
+    googleButtonText: {
+      color: colors.primary,
+      fontSize: 16,
       fontWeight: '600',
     },
     footer: {

@@ -81,6 +81,14 @@ class ApiService {
     return response.data;
   }
 
+  async loginWithFirebase(idToken: string) {
+    const response = await this.api.post('/auth/firebase', { id_token: idToken });
+    if (response.data.token) {
+      await this.setToken(response.data.token);
+    }
+    return response.data;
+  }
+
   async getMe() {
     const response = await this.api.get('/auth/me');
     return response.data;

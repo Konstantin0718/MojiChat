@@ -74,6 +74,14 @@
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "@react-native-firebase/app",
+      "@react-native-firebase/auth",
+      [
+        "@react-native-google-signin/google-signin",
+        {
+          "iosUrlScheme": "com.googleusercontent.apps.1070672346366-fg1kgtlvlants610qge1fl3ljnror0q4"
+        }
+      ],
       [
         "expo-notifications",
         {

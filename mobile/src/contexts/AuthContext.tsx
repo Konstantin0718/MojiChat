@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { api } from '../services/api';
+import { googleFirebaseIdToken, signOutGoogleAndFirebase } from '../services/googleAuth';
 import { getAuthToken } from '../services/tokenStore';
 import { notificationService } from '../services/notifications';
 import { User } from '../types';
@@ -11,6 +12,7 @@ interface AuthContextType {
   offline: boolean;
   retryAuth: () => Promise<void>;
   login: (email: string, password: string) => Promise<void>;
+  loginWithGoogle: () => Promise<void>;
   register: (email: string, password: string, name: string) => Promise<void>;
   logout: () => Promise<void>;
   updateUser: (updates: Partial<User>) => void;
@@ -75,6 +77,13 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     try { await notificationService.registerForPushNotifications(); } catch (_) {}
   };
 
+  const loginWithGoogle = async () => {
+    const idToken = await googleFirebaseIdToken();
+    const response = await api.loginWithFirebase(idToken);
+    setUser(response);
+    try { await notificationService.registerForPushNotifications(); } catch (_) {}
+  };
+
   const register = async (email: string, password: string, name: string) => {
     const response = await api.register(email, password, name);
     setUser(response);
@@ -87,6 +96,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     const endpoints = notificationService.currentEndpoints();
     notificationService.clearLocalTokens();
     await api.logoutApi(endpoints);
+    await signOutGoogleAndFirebase();
     setUser(null);
     await notificationService.clearAllNotifications();
   };
@@ -106,6 +116,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         offline,
         retryAuth: checkAuth,
         login,
+        loginWithGoogle,
         register,
         logout,
         updateUser,

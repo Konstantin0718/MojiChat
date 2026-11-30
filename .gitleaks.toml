@@ -1,0 +1,7 @@
+title = "MojiChat"
+
+[allowlist]
+description = "The Android Firebase apiKey in google-services.json is a public client identifier restricted by package name and certificate."
+paths = [
+  '''mobile/google-services\.json''',
+]
